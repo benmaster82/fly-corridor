@@ -293,7 +293,11 @@ The work this is built on is in [`CITATIONS.bib`](CITATIONS.bib). Please cite fi
 - Lappalainen, J. K. et al. Connectome-constrained networks predict neural activity across the fly visual system.
   *Nature* 634, 1132–1140 (2024). https://doi.org/10.1038/s41586-024-07939-3 (FlyVis, with the `flyvis` reflexes)
 
+## Author
+
+[benmaster82](https://github.com/benmaster82), Pandora Lab.
+
 ## License
 
-fly-corridor is a Pandora Lab project. Its code is under the MIT License (`LICENSE`). LPLC2 and the Giant Fiber follow
+The code is under the MIT License (`LICENSE`). LPLC2 and the Giant Fiber follow
 facet's `fly.py`, also MIT. It includes no weights of FlyVis, d1-2B or LFM3: each keeps its own terms.
