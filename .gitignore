@@ -1,0 +1,12 @@
+__pycache__/
+.pytest_cache/
+.venv/
+# FlyVis states no license for its weights: do not publish them
+flyvis.npz
+.pithos/
+pithos-*.zip
+/results.csv
+/replay.gif
+/workspace/
+/models/
+*.gguf
