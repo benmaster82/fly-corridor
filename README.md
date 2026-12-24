@@ -28,6 +28,8 @@ webcam program.
 - **The hand-built looming circuit does not.** The motion signals already carried the warning; the circuit did not get it
   out in time.
 - **The connectome gives no measurable advantage here** over a classic motion detector from the 1950s.
+- **Its wiring still matters:** with the same connections sent to the wrong neighbours, the same trained readout has almost
+  twice the collisions.
 - **It is not shown that the planner adds much to such a reflex.** With the best connectome reflex, flying straight is
   almost as good.
 
@@ -80,6 +82,7 @@ python -m corridor bench --seeds 40               # hrc, change, chance and orac
 python -m corridor replay --reflex hrc --seeds 3  # a GIF of corridor 3
 python -m corridor.train hrc                      # train a readout again (needs PyTorch)
 python timing.py                                  # how early each reflex reacts
+python shuffle.py pairs 0 shuffle-results         # the wiring control, one version: 10 to 20 minutes on several cores
 ```
 
 `thresholds.json` comes already calibrated for every reflex, and the trained readouts are in `corridor/`.
@@ -182,6 +185,25 @@ Neither network was trained on these; 1 s planner, collisions per run on 40 corr
 At 2 m/s `flyvis-net` does better than `hrc-net` by 0.40 [0.02, 0.78]: a hint, one comparison among several. The corridor,
 its walls and its kinds of event are still the same: nothing here says how the networks do elsewhere.
 
+### Does the fly's wiring matter?
+
+The same readout, trained again from scratch behind FlyVis as it is and behind shuffled copies of it. 60 corridors,
+scripted planner at 1 s and 2.5 s, collisions per run (`shuffle.csv`; `shuffle.py` runs it, `results/shuffle_table.py`
+makes the table):
+
+| in front of the readout | trained versions | collisions | intact FlyVis minus this |
+|---|---:|---:|---:|
+| FlyVis, intact | 3 | 1.66 | |
+| `hrc`, the classic detector | 1 | 1.79 | -0.13 [-0.35, +0.08] |
+| no network: light through time filters | 1 | 2.07 | -0.41 [-0.67, -0.14] |
+| FlyVis, every connection to a random receiver | 3 | 2.38 | -0.72 [-1.27, -0.28] |
+| FlyVis, right cell types, random neighbours | 5 | 3.03 | -1.37 [-1.68, -1.06] |
+
+- The intact wiring beats both shuffles and the filtered light. It is still not shown to beat the classic detector.
+- FlyVis was trained with its real wiring, and the shuffled copies were not trained again. So this shows that the trained
+  network depends on who is connected to whom, not that a fly's wiring is better than another one trained as long.
+- The readout is retrained here in NumPy: these numbers differ a little from `flyvis-net` and `hrc-net` above.
+
 <details>
 <summary><b>Earlier experiments: the hand-built circuit, and why it falls short</b></summary>
 
@@ -276,6 +298,7 @@ first table: -0.01).
 | `results/` | every run behind the tables; `plot.py` draws the figure |
 | `run-models.ps1` | the runs with real models, on Windows |
 | `timing.py` | how early each reflex reacts |
+| `shuffle.py` | the control with shuffled wiring |
 
 ```
 pip install pytest
