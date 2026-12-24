@@ -10,3 +10,4 @@ pithos-*.zip
 /workspace/
 /models/
 *.gguf
+/shuffle-results/
