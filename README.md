@@ -6,6 +6,7 @@
 <a href="https://github.com/benmaster82/fly-corridor/actions/workflows/tests.yml"><img src="https://github.com/benmaster82/fly-corridor/actions/workflows/tests.yml/badge.svg?branch=main" alt="Tests"></a>
 <img src="https://img.shields.io/badge/python-3.12-3776ab" alt="Python 3.12">
 <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2ea44f" alt="MIT License"></a>
+<a href="https://doi.org/10.5281/zenodo.25595249"><img src="https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25595249-1f6feb" alt="DOI 10.5281/zenodo.25595249"></a>
 </p>
 
 <p align="center"><a href="#findings">Findings</a> · <a href="#quick-start">Quick start</a> · <a href="#how-it-works">How it works</a> · <a href="#results">Results</a> · <a href="#limitations">Limitations</a> · <a href="#citations">Citations</a></p>
@@ -17,6 +18,9 @@ webcam program.
 
 <p align="center"><img src="docs/replay.gif" alt="The same corridor flown three times: planner alone, reflex alone, both" width="600"></p>
 <p align="center"><sub>One corridor, flown three times: a scripted planner that takes 1 s (5 collisions), the <code>hrc-net</code> reflex alone (5), both together (1). Balls outlined in red are thrown at the drone. A single example, not the average.</sub></p>
+
+The method, the results and what did not work are written up in a report:
+[A fly-inspired reflex for a slow AI planner](https://doi.org/10.5281/zenodo.25595249) (Zenodo, 2026).
 
 ## Findings
 
@@ -309,6 +313,11 @@ In the data, `reflex` is empty or `none` without a reflex; `calm` is called `mod
 
 ## Citations
 
+To cite fly-corridor, please use the report:
+
+- Mallamaci, B. A fly-inspired reflex for a slow AI planner: a simulated benchmark, a wiring control, and what failed on a
+  webcam. *Zenodo* (2026). https://doi.org/10.5281/zenodo.25595249
+
 The work this is built on is in [`CITATIONS.bib`](CITATIONS.bib). Please cite first of all:
 
 - Klapoetke, N. C. et al. Ultra-selective looming detection from radial motion opponency. *Nature* 551, 237–241 (2017).
@@ -318,7 +327,7 @@ The work this is built on is in [`CITATIONS.bib`](CITATIONS.bib). Please cite fi
 
 ## Author
 
-[benmaster82](https://github.com/benmaster82), Pandora Lab.
+Benito Mallamaci ([benmaster82](https://github.com/benmaster82)), Pandora Lab, independent researcher.
 
 ## License
 
